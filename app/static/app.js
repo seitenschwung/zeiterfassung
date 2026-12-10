@@ -94,7 +94,8 @@ function tick() {
   const d = new Date(nowMs());
   $('now').textContent = timeFmt.format(d);
   if (ov.running) {
-    const el_ = hms((nowMs() - Date.parse(ov.running.start)) / 1000);
+    // Whole day so far (all sessions), not just the running one.
+    const el_ = hms(ov.today.ist + Math.max(0, nowMs() / 1000 - ov.now.ts));
     $('elapsed').textContent = el_;
     document.title = '● ' + el_ + ' · Zeiterfassung';
   } else {
