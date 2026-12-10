@@ -200,7 +200,7 @@ function openEntry(entry, day) {
   $('dlg-entry-h').textContent = entry ? 'Eintrag bearbeiten' : 'Eintrag ergänzen';
   editing = entry ? { id: entry.id, origStart: entry.start, origEnd: entry.end, origStartLocal: entry.start_local, origEndLocal: entry.end_local, running: entry.running } : null;
   $('e-start').value = entry ? entry.start_local : day + 'T08:00';
-  $('e-end').value = entry ? entry.end_local || '' : day + 'T12:00';
+  $('e-end').value = entry ? entry.end_local || '' : '';
   $('e-end').disabled = !!(entry && entry.running);
   $('e-end').required = !!entry && !entry.running;
   $('e-hint').textContent = entry && entry.running
